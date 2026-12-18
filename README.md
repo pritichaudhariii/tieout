@@ -14,7 +14,7 @@ that call the same code, and is checked by `terraform validate` in CI, but it ha
 deployed or run on AWS**. Locally, a JSON bookmark store stands in for Glue bookmarks and the
 Athena queries run on Spark SQL against the same catalog.
 
-![Insider positions with at least one holdings break: RESULTS_SVG_ALT](docs/results.svg)
+![Insider positions with at least one holdings break: 30.41% counted as filed, 28.15% with amendments superseded, 26.75% with inferred splits applied](docs/results.svg)
 
 ## Data
 
@@ -22,7 +22,9 @@ SEC publishes every Form 3, 4 and 5 as tab-separated tables, one zip per quarter
 ([Insider Transactions Data Sets](https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets)).
 `tieout fetch` downloads 2024 Q1 to 2025 Q1; `tieout land` splits them by filing date into one
 folder per filing day (`landing/filing_date=YYYY-MM-DD/`), which is what a nightly pull from
-EDGAR would have landed. DATA_LINE
+EDGAR would have landed. 15 months: 310 filing days, 258,379 filings (235,777 Form 4,
+3,859 Form 4/A) and 403,373 non-derivative transaction rows, the same counts as a direct count of
+the SEC files.
 
 ## Pipeline
 
@@ -54,7 +56,8 @@ landing/filing_date=YYYY-MM-DD/{SUBMISSION,REPORTINGOWNER,NONDERIV_TRANS}.tsv
 The checks ([src/tieout/quality.py](src/tieout/quality.py)): accession-number format, unique
 (accession, row) keys, every transaction has its submission, transaction codes, acquired/disposed
 flag, direct/indirect flag, non-negative shares and holdings, dates present, form types, issuer
-present. QUALITY_LINE
+present. None of the 310 real SEC days failed them; the only drops quarantined in the results
+are the three broken on purpose (below).
 
 ## Reconciling positions against reported holdings
 
@@ -80,17 +83,69 @@ split between them.
 
 ## Results
 
-RESULTS_SECTION
+All numbers come from [results/summary.json](results/summary.json), built by `tieout report`
+from the replay log ([results/replay.jsonl](results/replay.jsonl), one line per job run), the
+Iceberg tables and the PostgreSQL tables.
+
+### Nightly runs and the quality gate
+
+63 job runs: 62 over the 310 filing days (5 days each) and one that replayed the quarantined days.
+Median 12.0 s to check and merge a run's drops, 15.5 s to reconcile and reload PostgreSQL.
+
+Three drops were broken on purpose before the replay, the way real feeds break. Each was
+quarantined, and the other days of the same run loaded:
+
+| Drop | Fault | Checks that failed |
+|---|---|---|
+| 2024-05-15 | one column missing from every transaction row | `trans_code` in set (1,075 rows), `shares` not null (1,075), `direct_indirect` and `acq_disp` in set |
+| 2024-08-14 | transaction file delivered twice | (accession, row) unique (1,846 rows) |
+| 2024-11-13 | submission file cut off halfway | every transaction has its submission (795 rows, 48%) |
+
+Loaded anyway, the duplicated day would have been inserted twice (the MERGE only matches rows
+already in the table, and these were new), and the shifted day would have loaded 1,075 rows with
+a wrong transaction code and no share count. Left in quarantine, they also
+cost the reconciliation: missing days look like breaks. After the three days were re-delivered
+and replayed with `tieout replay-quarantine`, the share of broken positions fell from 28.23% to
+26.75% (all rules applied).
+
+### Reconciliation (all 310 days)
+
+| Rule set | Positions (2+ filings) | With a break | Share |
+|---|---:|---:|---:|
+| `naive` | 37,966 | 11,544 | 30.41% |
+| `amendments` | 37,635 | 10,596 | 28.15% |
+| `splits` | 37,635 | 10,068 | **26.75%** |
+
+* **Amendments.** 2,253 Form 4s were superseded by a 4/A; 948 positions stop breaking.
+* **Splits.** 129 split events were inferred and explain 661 breaks; 528 more positions tie out.
+  The largest events match announced splits: NVIDIA 10:1, Broadcom 10:1, Chipotle 50:1,
+  Walmart 3:1, Super Micro 10:1, Lam Research 10:1, MicroStrategy 10:1, Arista 4:1, Tractor
+  Supply 5:1, Deckers 6:1, Old Dominion 2:1, Texas Pacific Land 3:1, and many reverse splits
+  (1:8, 1:10, 1:20 ...). Not every event was checked by hand; Home BancShares shows a 1:2 drop
+  for 14 insiders on one day that I could not match to a split.
+* **What is left.** 17,248 open breaks on 10,068 positions, each stored with the accession numbers
+  of both filings. They are not pipeline errors but differences in what insiders report: in 68%
+  the insider reports more shares than the Form 4 rows add up to (shares can arrive without a
+  Form 4 line, for example dividend reinvestment, plan purchases, or transactions reported later
+  on Form 5), 35% are within 1% of the holding, and 45% span more than 90 days between filings.
+  658 restate the previous holding unchanged and 157 match the transaction with its sign flipped.
+  tieout lists them for review; it does not explain them away.
+
+Lineage, for example (`sql/athena/lineage_for_accession.sql`): an AMD Form 4/A filed on
+2025-03-03 re-reports December 2024 transactions; every row comes back with its accession
+number, SEC row key and the night it landed, and `amendments` in PostgreSQL pairs it with the
+Form 4 it replaces.
 
 ## Run it
 
-Python 3.11, Java 17, Docker. About RUN_MINUTES minutes for the full replay on a MacBook Air
+Python 3.11, Java 17, Docker. About 30 minutes for the full replay on a MacBook Air
 (M-series, 8 GB).
 
 ```bash
 make postgres                                          # PostgreSQL 17 on localhost:54331
 SEC_USER_AGENT="your-name you@example.com" make data   # ~55 MB from sec.gov, then landing
 make replay                                            # 62 job runs, 5 filing days each
+uv run tieout land && uv run tieout replay-quarantine 2024-05-15 2024-08-14 2024-11-13
 make report                                            # results/summary.json, docs/results.svg
 uv run tieout athena sql/athena/amendments_with_originals.sql
 make test                                              # Spark + Iceberg + PostgreSQL tests
@@ -121,7 +176,7 @@ results/                          replay log and summary behind every number abo
 
 * The nightly runs were replayed in batches of 5 filing days (62 job runs) to keep the replay
   short; the job itself takes whatever its bookmark has not seen, one night or several.
-* The reconciliation recomputes every position on each run (median LOAD_SECONDS s on this data);
+* The reconciliation recomputes every position on each run (median 15.5 s on this data);
   it is not incremental.
 * Derivative holdings (options, RSUs) are not reconciled, and a position starts at its first
   filing inside the window, so a break before 2024 is not seen.

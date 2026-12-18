@@ -1,0 +1,1669 @@
+{
+ "data": {
+  "source": "SEC Insider Transactions Data Sets (Forms 3/4/5)",
+  "first_filing": "2024-01-02",
+  "last_filing": "2025-03-31",
+  "quarters": 5,
+  "drops_loaded": 310,
+  "filings": 258379,
+  "form4": 235777,
+  "form4a": 3859,
+  "nonderivative_rows": 403373
+ },
+ "job_runs": {
+  "runs": 63,
+  "filing_days_per_run": 5,
+  "ingest_seconds_median": 12.0,
+  "load_seconds_median": 15.5,
+  "quarantined": {
+   "2024-05-15": [
+    {
+     "table": "nonderiv_transactions",
+     "expectation": "expect_column_values_to_be_in_set",
+     "column": "trans_code",
+     "unexpected": 1075,
+     "unexpected_percent": 100.0
+    },
+    {
+     "table": "nonderiv_transactions",
+     "expectation": "expect_column_values_to_be_in_set",
+     "column": "acq_disp",
+     "unexpected": 4,
+     "unexpected_percent": 100.0
+    },
+    {
+     "table": "nonderiv_transactions",
+     "expectation": "expect_column_values_to_be_in_set",
+     "column": "direct_indirect",
+     "unexpected": 23,
+     "unexpected_percent": 100.0
+    },
+    {
+     "table": "nonderiv_transactions",
+     "expectation": "expect_column_values_to_not_be_null",
+     "column": "shares",
+     "unexpected": 1075,
+     "unexpected_percent": 100.0
+    }
+   ],
+   "2024-08-14": [
+    {
+     "table": "nonderiv_transactions",
+     "expectation": "expect_compound_columns_to_be_unique",
+     "column": "accession_number,trans_sk",
+     "unexpected": 1846,
+     "unexpected_percent": 100.0
+    }
+   ],
+   "2024-11-13": [
+    {
+     "table": "nonderiv_transactions",
+     "expectation": "expect_column_values_to_be_in_set",
+     "column": "has_submission",
+     "unexpected": 795,
+     "unexpected_percent": 47.57630161579892
+    }
+   ]
+  },
+  "replayed_from_quarantine": [
+   "2024-05-15",
+   "2024-08-14",
+   "2024-11-13"
+  ],
+  "before_quarantine_replay": {
+   "naive": 31.76,
+   "amendments": 29.59,
+   "splits": 28.23
+  },
+  "injected_faults": {
+   "2024-05-15": "shifted_columns",
+   "2024-08-14": "duplicated",
+   "2024-11-13": "truncated"
+  }
+ },
+ "reconciliation": {
+  "modes": {
+   "naive": {
+    "mode": "naive",
+    "positions": 37966,
+    "broken": 11544,
+    "pct": 30.41
+   },
+   "amendments": {
+    "mode": "amendments",
+    "positions": 37635,
+    "broken": 10596,
+    "pct": 28.15
+   },
+   "splits": {
+    "mode": "splits",
+    "positions": 37635,
+    "broken": 10068,
+    "pct": 26.75
+   }
+  },
+  "positions_fixed_by_amendments": 948,
+  "positions_fixed_by_splits": 528,
+  "amendment_pairs_superseded": 2253,
+  "split_events": 129,
+  "breaks_by_status": {
+   "split": 661,
+   "open": 17248
+  },
+  "open_breaks_by_direction": {
+   "more_than_expected": 11770,
+   "less_than_expected": 5478
+  },
+  "positions_loaded": 64757,
+  "open_break_profile": {
+   "open_breaks": 17248,
+   "within_1pct_of_holding": 6121,
+   "more_than_90_days_since_previous_filing": 7830,
+   "holding_not_updated": 658,
+   "sign_flipped": 157
+  }
+ },
+ "split_events": [
+  {
+   "issuer_cik": "0000104169",
+   "issuer": "Walmart Inc.",
+   "symbol": "WMT",
+   "ratio": "3:1",
+   "insiders": 19,
+   "seen_from": "2024-02-28",
+   "seen_to": "2025-01-15"
+  },
+  {
+   "issuer_cik": "0001754226",
+   "issuer": "Orange County Bancorp, Inc. /DE/",
+   "symbol": "OBT",
+   "ratio": "2:1",
+   "insiders": 15,
+   "seen_from": "2025-02-20",
+   "seen_to": "2025-03-24"
+  },
+  {
+   "issuer_cik": "0001331520",
+   "issuer": "HOME BANCSHARES INC",
+   "symbol": "HOMB",
+   "ratio": "1:2",
+   "insiders": 14,
+   "seen_from": "2025-01-22",
+   "seen_to": "2025-01-22"
+  },
+  {
+   "issuer_cik": "0000878927",
+   "issuer": "OLD DOMINION FREIGHT LINE, INC.",
+   "symbol": "ODFL",
+   "ratio": "2:1",
+   "insiders": 13,
+   "seen_from": "2024-04-02",
+   "seen_to": "2025-02-26"
+  },
+  {
+   "issuer_cik": "0001701756",
+   "issuer": "Sadot Group Inc.",
+   "symbol": "SDOT",
+   "ratio": "1:10",
+   "insiders": 12,
+   "seen_from": "2024-11-20",
+   "seen_to": "2025-03-19"
+  },
+  {
+   "issuer_cik": "0000916365",
+   "issuer": "TRACTOR SUPPLY CO /DE/",
+   "symbol": "TSCO",
+   "ratio": "5:1",
+   "insiders": 11,
+   "seen_from": "2025-01-03",
+   "seen_to": "2025-02-07"
+  },
+  {
+   "issuer_cik": "0000940942",
+   "issuer": "Hub Group, Inc.",
+   "symbol": "HUBG",
+   "ratio": "2:1",
+   "insiders": 11,
+   "seen_from": "2024-02-23",
+   "seen_to": "2025-01-07"
+  },
+  {
+   "issuer_cik": "0000910521",
+   "issuer": "DECKERS OUTDOOR CORP",
+   "symbol": "DECK",
+   "ratio": "6:1",
+   "insiders": 10,
+   "seen_from": "2024-11-12",
+   "seen_to": "2024-11-25"
+  },
+  {
+   "issuer_cik": "0001045810",
+   "issuer": "NVIDIA CORP",
+   "symbol": "NVDA",
+   "ratio": "10:1",
+   "insiders": 10,
+   "seen_from": "2024-06-13",
+   "seen_to": "2024-09-24"
+  },
+  {
+   "issuer_cik": "0001453687",
+   "issuer": "Cartesian Therapeutics, Inc.",
+   "symbol": "RNAC",
+   "ratio": "1:30",
+   "insiders": 10,
+   "seen_from": "2024-08-14",
+   "seen_to": "2025-01-06"
+  },
+  {
+   "issuer_cik": "0001730168",
+   "issuer": "Broadcom Inc.",
+   "symbol": "AVGO",
+   "ratio": "10:1",
+   "insiders": 10,
+   "seen_from": "2024-09-19",
+   "seen_to": "2025-01-08"
+  },
+  {
+   "issuer_cik": "0001811074",
+   "issuer": "Texas Pacific Land Corp",
+   "symbol": "TPL",
+   "ratio": "3:1",
+   "insiders": 10,
+   "seen_from": "2024-05-20",
+   "seen_to": "2025-02-12"
+  },
+  {
+   "issuer_cik": "0000076605",
+   "issuer": "PATRICK INDUSTRIES INC",
+   "symbol": "PATK",
+   "ratio": "3:2",
+   "insiders": 9,
+   "seen_from": "2025-01-29",
+   "seen_to": "2025-03-13"
+  },
+  {
+   "issuer_cik": "0001058090",
+   "issuer": "CHIPOTLE MEXICAN GRILL INC",
+   "symbol": "CMG",
+   "ratio": "50:1",
+   "insiders": 9,
+   "seen_from": "2024-07-30",
+   "seen_to": "2025-03-07"
+  },
+  {
+   "issuer_cik": "0001716583",
+   "issuer": "Hyzon Motors Inc.",
+   "symbol": "HYZN",
+   "ratio": "1:50",
+   "insiders": 9,
+   "seen_from": "2024-11-04",
+   "seen_to": "2024-12-31"
+  },
+  {
+   "issuer_cik": "0001893311",
+   "issuer": "LUXURBAN HOTELS INC.",
+   "symbol": "LUXH",
+   "ratio": "1:70",
+   "insiders": 9,
+   "seen_from": "2024-11-21",
+   "seen_to": "2024-11-22"
+  },
+  {
+   "issuer_cik": "0000082020",
+   "issuer": "UNITED STATES LIME & MINERALS INC",
+   "symbol": "USLM",
+   "ratio": "5:1",
+   "insiders": 8,
+   "seen_from": "2024-08-26",
+   "seen_to": "2025-03-05"
+  },
+  {
+   "issuer_cik": "0000831641",
+   "issuer": "TETRA TECH INC",
+   "symbol": "TTEK",
+   "ratio": "5:1",
+   "insiders": 8,
+   "seen_from": "2024-09-12",
+   "seen_to": "2024-12-03"
+  },
+  {
+   "issuer_cik": "0000948708",
+   "issuer": "SMITH MICRO SOFTWARE, INC.",
+   "symbol": "SMSI",
+   "ratio": "1:8",
+   "insiders": 8,
+   "seen_from": "2024-05-22",
+   "seen_to": "2025-01-27"
+  },
+  {
+   "issuer_cik": "0001099160",
+   "issuer": "BEASLEY BROADCAST GROUP INC",
+   "symbol": "BBGI",
+   "ratio": "1:20",
+   "insiders": 8,
+   "seen_from": "2024-11-12",
+   "seen_to": "2025-02-04"
+  },
+  {
+   "issuer_cik": "0001375365",
+   "issuer": "Super Micro Computer, Inc.",
+   "symbol": "SMCI",
+   "ratio": "10:1",
+   "insiders": 8,
+   "seen_from": "2024-11-01",
+   "seen_to": "2024-12-10"
+  },
+  {
+   "issuer_cik": "0001596532",
+   "issuer": "Arista Networks, Inc.",
+   "symbol": "ANET",
+   "ratio": "4:1",
+   "insiders": 8,
+   "seen_from": "2024-12-10",
+   "seen_to": "2025-03-03"
+  },
+  {
+   "issuer_cik": "0001753539",
+   "issuer": "BlackSky Technology Inc.",
+   "symbol": "BKSY",
+   "ratio": "1:8",
+   "insiders": 8,
+   "seen_from": "2024-09-27",
+   "seen_to": "2025-03-12"
+  },
+  {
+   "issuer_cik": "0001825079",
+   "issuer": "Velo3D, Inc.",
+   "symbol": "VLDX",
+   "ratio": "1:35",
+   "insiders": 8,
+   "seen_from": "2024-07-11",
+   "seen_to": "2024-09-12"
+  },
+  {
+   "issuer_cik": "0000707549",
+   "issuer": "LAM RESEARCH CORP",
+   "symbol": "LRCX",
+   "ratio": "10:1",
+   "insiders": 7,
+   "seen_from": "2024-11-12",
+   "seen_to": "2025-03-04"
+  },
+  {
+   "issuer_cik": "0000874866",
+   "issuer": "CORVEL CORP",
+   "symbol": "CRVL",
+   "ratio": "3:1",
+   "insiders": 7,
+   "seen_from": "2025-01-08",
+   "seen_to": "2025-03-17"
+  },
+  {
+   "issuer_cik": "0001050446",
+   "issuer": "MICROSTRATEGY Inc",
+   "symbol": "MSTR",
+   "ratio": "10:1",
+   "insiders": 7,
+   "seen_from": "2024-08-15",
+   "seen_to": "2024-11-14"
+  },
+  {
+   "issuer_cik": "0001468327",
+   "issuer": "Rent the Runway, Inc.",
+   "symbol": "RENT",
+   "ratio": "1:20",
+   "insiders": 7,
+   "seen_from": "2024-05-06",
+   "seen_to": "2024-08-07"
+  },
+  {
+   "issuer_cik": "0001661779",
+   "issuer": "STARTENGINE CROWDFUNDING, INC.",
+   "symbol": "STGC",
+   "ratio": "20:1",
+   "insiders": 7,
+   "seen_from": "2024-12-04",
+   "seen_to": "2024-12-04"
+  },
+  {
+   "issuer_cik": "0001789029",
+   "issuer": "Aeva Technologies, Inc.",
+   "symbol": "AEVA",
+   "ratio": "1:5",
+   "insiders": 7,
+   "seen_from": "2024-03-29",
+   "seen_to": "2024-06-25"
+  },
+  {
+   "issuer_cik": "0001828811",
+   "issuer": "Li-Cycle Holdings Corp.",
+   "symbol": "LICY",
+   "ratio": "1:8",
+   "insiders": 7,
+   "seen_from": "2024-08-15",
+   "seen_to": "2025-01-29"
+  },
+  {
+   "issuer_cik": "0001898474",
+   "issuer": "Signing Day Sports, Inc.",
+   "symbol": "SGN",
+   "ratio": "1:48",
+   "insiders": 7,
+   "seen_from": "2024-12-13",
+   "seen_to": "2024-12-13"
+  },
+  {
+   "issuer_cik": "0001902794",
+   "issuer": "MGO Global Inc.",
+   "symbol": "MGOL",
+   "ratio": "1:10",
+   "insiders": 7,
+   "seen_from": "2024-08-07",
+   "seen_to": "2024-08-07"
+  },
+  {
+   "issuer_cik": "0000065984",
+   "issuer": "ENTERGY CORP /DE/",
+   "symbol": "ETR",
+   "ratio": "2:1",
+   "insiders": 6,
+   "seen_from": "2025-01-22",
+   "seen_to": "2025-03-03"
+  },
+  {
+   "issuer_cik": "0000084246",
+   "issuer": "RLI CORP",
+   "symbol": "RLI",
+   "ratio": "2:1",
+   "insiders": 6,
+   "seen_from": "2025-01-27",
+   "seen_to": "2025-03-14"
+  },
+  {
+   "issuer_cik": "0000719955",
+   "issuer": "WILLIAMS SONOMA INC",
+   "symbol": "WSM",
+   "ratio": "2:1",
+   "insiders": 6,
+   "seen_from": "2024-07-17",
+   "seen_to": "2025-03-25"
+  },
+  {
+   "issuer_cik": "0001393584",
+   "issuer": "American Well Corp",
+   "symbol": "AMWL",
+   "ratio": "1:20",
+   "insiders": 6,
+   "seen_from": "2024-08-05",
+   "seen_to": "2024-09-05"
+  },
+  {
+   "issuer_cik": "0001532961",
+   "issuer": "NV5 Global, Inc.",
+   "symbol": "NVEE",
+   "ratio": "4:1",
+   "insiders": 6,
+   "seen_from": "2024-12-17",
+   "seen_to": "2025-03-12"
+  },
+  {
+   "issuer_cik": "0001793229",
+   "issuer": "MultiPlan Corp",
+   "symbol": "MPLN",
+   "ratio": "1:40",
+   "insiders": 6,
+   "seen_from": "2025-03-04",
+   "seen_to": "2025-03-04"
+  },
+  {
+   "issuer_cik": "0001812727",
+   "issuer": "Reliance Global Group, Inc.",
+   "symbol": "RELI",
+   "ratio": "1:17",
+   "insiders": 6,
+   "seen_from": "2024-07-23",
+   "seen_to": "2025-02-11"
+  },
+  {
+   "issuer_cik": "0001828972",
+   "issuer": "BuzzFeed, Inc.",
+   "symbol": "BZFD",
+   "ratio": "1:4",
+   "insiders": 6,
+   "seen_from": "2024-05-17",
+   "seen_to": "2024-06-04"
+  },
+  {
+   "issuer_cik": "0000833079",
+   "issuer": "Meritage Homes CORP",
+   "symbol": "MTH",
+   "ratio": "2:1",
+   "insiders": 5,
+   "seen_from": "2025-02-24",
+   "seen_to": "2025-02-24"
+  },
+  {
+   "issuer_cik": "0000902791",
+   "issuer": "BARRETT BUSINESS SERVICES INC",
+   "symbol": "BBSI",
+   "ratio": "4:1",
+   "insiders": 5,
+   "seen_from": "2024-07-03",
+   "seen_to": "2024-07-03"
+  },
+  {
+   "issuer_cik": "0000910073",
+   "issuer": "NEW YORK COMMUNITY BANCORP, INC.",
+   "symbol": "NYSE:NYCB",
+   "ratio": "1:3",
+   "insiders": 5,
+   "seen_from": "2024-07-17",
+   "seen_to": "2025-02-28"
+  },
+  {
+   "issuer_cik": "0000928658",
+   "issuer": "COVENANT LOGISTICS GROUP, INC.",
+   "symbol": "CVLG",
+   "ratio": "2:1",
+   "insiders": 5,
+   "seen_from": "2025-01-03",
+   "seen_to": "2025-01-31"
+  },
+  {
+   "issuer_cik": "0001158780",
+   "issuer": "Pluri Inc.",
+   "symbol": "PLUR",
+   "ratio": "1:8",
+   "insiders": 5,
+   "seen_from": "2024-09-20",
+   "seen_to": "2025-02-27"
+  },
+  {
+   "issuer_cik": "0001327567",
+   "issuer": "Palo Alto Networks Inc",
+   "symbol": "PANW",
+   "ratio": "2:1",
+   "insiders": 5,
+   "seen_from": "2024-12-20",
+   "seen_to": "2025-02-20"
+  },
+  {
+   "issuer_cik": "0001357874",
+   "issuer": "PRECISION BIOSCIENCES INC",
+   "symbol": "DTIL",
+   "ratio": "1:30",
+   "insiders": 5,
+   "seen_from": "2024-04-30",
+   "seen_to": "2024-05-03"
+  },
+  {
+   "issuer_cik": "0001366868",
+   "issuer": "Globalstar, Inc.",
+   "symbol": "GSAT",
+   "ratio": "1:15",
+   "insiders": 5,
+   "seen_from": "2025-03-11",
+   "seen_to": "2025-03-28"
+  },
+  {
+   "issuer_cik": "0001459417",
+   "issuer": "2U, Inc.",
+   "symbol": "TWOU",
+   "ratio": "1:30",
+   "insiders": 5,
+   "seen_from": "2024-07-03",
+   "seen_to": "2024-07-03"
+  },
+  {
+   "issuer_cik": "0001535778",
+   "issuer": "MSC INCOME FUND, INC.",
+   "symbol": "NONE",
+   "ratio": "1:2",
+   "insiders": 5,
+   "seen_from": "2025-01-30",
+   "seen_to": "2025-02-21"
+  },
+  {
+   "issuer_cik": "0001604464",
+   "issuer": "Atara Biotherapeutics, Inc.",
+   "symbol": "ATRA",
+   "ratio": "1:25",
+   "insiders": 5,
+   "seen_from": "2024-08-20",
+   "seen_to": "2024-08-20"
+  },
+  {
+   "issuer_cik": "0001654595",
+   "issuer": "Medalist Diversified REIT, Inc.",
+   "symbol": "MDRR",
+   "ratio": "1:2",
+   "insiders": 5,
+   "seen_from": "2024-08-16",
+   "seen_to": "2025-01-24"
+  },
+  {
+   "issuer_cik": "0001695295",
+   "issuer": "HYDROFARM HOLDINGS GROUP, INC.",
+   "symbol": "HYFM",
+   "ratio": "1:10",
+   "insiders": 5,
+   "seen_from": "2025-02-28",
+   "seen_to": "2025-03-04"
+  },
+  {
+   "issuer_cik": "0001706946",
+   "issuer": "Virgin Galactic Holdings, Inc",
+   "symbol": "SPCE",
+   "ratio": "1:20",
+   "insiders": 5,
+   "seen_from": "2024-07-19",
+   "seen_to": "2024-07-19"
+  },
+  {
+   "issuer_cik": "0001720893",
+   "issuer": "BioXcel Therapeutics, Inc.",
+   "symbol": "BTAI ]",
+   "ratio": "1:16",
+   "insiders": 5,
+   "seen_from": "2025-03-04",
+   "seen_to": "2025-03-17"
+  },
+  {
+   "issuer_cik": "0001754820",
+   "issuer": "Desktop Metal, Inc.",
+   "symbol": "DM",
+   "ratio": "1:10",
+   "insiders": 5,
+   "seen_from": "2024-06-10",
+   "seen_to": "2024-12-30"
+  },
+  {
+   "issuer_cik": "0001840229",
+   "issuer": "MiNK Therapeutics, Inc.",
+   "symbol": "INKT",
+   "ratio": "1:10",
+   "insiders": 5,
+   "seen_from": "2025-03-05",
+   "seen_to": "2025-03-05"
+  },
+  {
+   "issuer_cik": "0000022701",
+   "issuer": "SUNation Energy, Inc.",
+   "symbol": "SUNE",
+   "ratio": "1:15",
+   "insiders": 4,
+   "seen_from": "2024-06-14",
+   "seen_to": "2024-08-23"
+  },
+  {
+   "issuer_cik": "0000356037",
+   "issuer": "CSP INC /MA/",
+   "symbol": "CSPI",
+   "ratio": "2:1",
+   "insiders": 4,
+   "seen_from": "2024-05-14",
+   "seen_to": "2025-02-04"
+  },
+  {
+   "issuer_cik": "0000723254",
+   "issuer": "CINTAS CORP",
+   "symbol": "CTAS",
+   "ratio": "4:1",
+   "insiders": 4,
+   "seen_from": "2024-11-01",
+   "seen_to": "2024-12-11"
+  },
+  {
+   "issuer_cik": "0000894315",
+   "issuer": "SITE Centers Corp.",
+   "symbol": "SITC",
+   "ratio": "1:4",
+   "insiders": 4,
+   "seen_from": "2024-08-23",
+   "seen_to": "2024-10-16"
+  },
+  {
+   "issuer_cik": "0001137883",
+   "issuer": "BRAINSTORM CELL THERAPEUTICS INC.",
+   "symbol": "BCLI",
+   "ratio": "1:15",
+   "insiders": 4,
+   "seen_from": "2025-01-03",
+   "seen_to": "2025-01-03"
+  },
+  {
+   "issuer_cik": "0001178697",
+   "issuer": "SONIM TECHNOLOGIES INC",
+   "symbol": "SONM",
+   "ratio": "1:10",
+   "insiders": 4,
+   "seen_from": "2024-07-23",
+   "seen_to": "2024-11-14"
+  },
+  {
+   "issuer_cik": "0001293971",
+   "issuer": "bluebird bio, Inc.",
+   "symbol": "BLUE",
+   "ratio": "1:20",
+   "insiders": 4,
+   "seen_from": "2025-01-08",
+   "seen_to": "2025-02-05"
+  },
+  {
+   "issuer_cik": "0001411690",
+   "issuer": "Bionano Genomics, Inc.",
+   "symbol": "BNGO",
+   "ratio": "1:60",
+   "insiders": 4,
+   "seen_from": "2025-02-19",
+   "seen_to": "2025-02-19"
+  },
+  {
+   "issuer_cik": "0001494650",
+   "issuer": "OptiNose, Inc.",
+   "symbol": "OPTN",
+   "ratio": "1:15",
+   "insiders": 4,
+   "seen_from": "2025-02-26",
+   "seen_to": "2025-02-26"
+  },
+  {
+   "issuer_cik": "0001503802",
+   "issuer": "Karyopharm Therapeutics Inc.",
+   "symbol": "KPTI",
+   "ratio": "1:15",
+   "insiders": 4,
+   "seen_from": "2025-03-04",
+   "seen_to": "2025-03-04"
+  },
+  {
+   "issuer_cik": "0001585608",
+   "issuer": "Jaguar Health, Inc.",
+   "symbol": "JAGX",
+   "ratio": "1:61",
+   "insiders": 4,
+   "seen_from": "2024-10-10",
+   "seen_to": "2024-10-10"
+  },
+  {
+   "issuer_cik": "0001718939",
+   "issuer": "T Stamp Inc",
+   "symbol": "IDAI",
+   "ratio": "1:15",
+   "insiders": 4,
+   "seen_from": "2025-03-11",
+   "seen_to": "2025-03-12"
+  },
+  {
+   "issuer_cik": "0001731289",
+   "issuer": "Nikola Corp",
+   "symbol": "NKLA",
+   "ratio": "1:30",
+   "insiders": 4,
+   "seen_from": "2024-08-13",
+   "seen_to": "2024-09-06"
+  },
+  {
+   "issuer_cik": "0001752828",
+   "issuer": "Celularity Inc",
+   "symbol": "CELU",
+   "ratio": "1:10",
+   "insiders": 4,
+   "seen_from": "2024-03-19",
+   "seen_to": "2024-04-16"
+  },
+  {
+   "issuer_cik": "0001812173",
+   "issuer": "Vicarious Surgical Inc.",
+   "symbol": "RBOT",
+   "ratio": "1:30",
+   "insiders": 4,
+   "seen_from": "2024-07-22",
+   "seen_to": "2024-09-05"
+  },
+  {
+   "issuer_cik": "0001850906",
+   "issuer": "Singular Genomics Systems, Inc.",
+   "symbol": "OMIC",
+   "ratio": "1:30",
+   "insiders": 4,
+   "seen_from": "2024-08-13",
+   "seen_to": "2024-08-14"
+  },
+  {
+   "issuer_cik": "0001855457",
+   "issuer": "KORE Group Holdings, Inc.",
+   "symbol": "KORE",
+   "ratio": "1:5",
+   "insiders": 4,
+   "seen_from": "2024-10-02",
+   "seen_to": "2024-10-02"
+  },
+  {
+   "issuer_cik": "0000008504",
+   "issuer": "AgEagle Aerial Systems Inc.",
+   "symbol": "UAVS",
+   "ratio": "1:20",
+   "insiders": 3,
+   "seen_from": "2024-04-08",
+   "seen_to": "2024-04-08"
+  },
+  {
+   "issuer_cik": "0000844059",
+   "issuer": "FRP HOLDINGS, INC.",
+   "symbol": "FRPH",
+   "ratio": "2:1",
+   "insiders": 3,
+   "seen_from": "2024-08-19",
+   "seen_to": "2025-01-02"
+  },
+  {
+   "issuer_cik": "0001211805",
+   "issuer": "My Size, Inc.",
+   "symbol": "MYSZ",
+   "ratio": "1:8",
+   "insiders": 3,
+   "seen_from": "2025-01-02",
+   "seen_to": "2025-01-02"
+  },
+  {
+   "issuer_cik": "0001389002",
+   "issuer": "MARIN SOFTWARE INC",
+   "symbol": "MRIN",
+   "ratio": "1:6",
+   "insiders": 3,
+   "seen_from": "2024-06-17",
+   "seen_to": "2024-06-17"
+  },
+  {
+   "issuer_cik": "0001477246",
+   "issuer": "S&W Seed Co",
+   "symbol": "SANW",
+   "ratio": "1:19",
+   "insiders": 3,
+   "seen_from": "2024-12-19",
+   "seen_to": "2025-01-03"
+  },
+  {
+   "issuer_cik": "0001499961",
+   "issuer": "MULLEN AUTOMOTIVE INC.",
+   "symbol": "MULN",
+   "ratio": "1:99",
+   "insiders": 3,
+   "seen_from": "2024-12-27",
+   "seen_to": "2025-01-07"
+  },
+  {
+   "issuer_cik": "0001554818",
+   "issuer": "AUDDIA INC.",
+   "symbol": "AUUD",
+   "ratio": "1:22",
+   "insiders": 3,
+   "seen_from": "2025-02-19",
+   "seen_to": "2025-02-19"
+  },
+  {
+   "issuer_cik": "0001596967",
+   "issuer": "Moelis & Co",
+   "symbol": "MC",
+   "ratio": "1:2",
+   "insiders": 3,
+   "seen_from": "2024-06-24",
+   "seen_to": "2024-06-24"
+  },
+  {
+   "issuer_cik": "0001661998",
+   "issuer": "Q32 Bio Inc.",
+   "symbol": "QTTB",
+   "ratio": "1:18",
+   "insiders": 3,
+   "seen_from": "2024-04-23",
+   "seen_to": "2024-08-14"
+  },
+  {
+   "issuer_cik": "0001671584",
+   "issuer": "Aptevo Therapeutics Inc.",
+   "symbol": "APVO",
+   "ratio": "1:44",
+   "insiders": 3,
+   "seen_from": "2024-06-03",
+   "seen_to": "2024-08-09"
+  },
+  {
+   "issuer_cik": "0001730773",
+   "issuer": "Blue Star Foods Corp.",
+   "symbol": "BSFC",
+   "ratio": "1:50",
+   "insiders": 3,
+   "seen_from": "2025-02-26",
+   "seen_to": "2025-02-26"
+  },
+  {
+   "issuer_cik": "0001754068",
+   "issuer": "Kalaris Therapeutics, Inc.",
+   "symbol": "KLRS",
+   "ratio": "1:23",
+   "insiders": 3,
+   "seen_from": "2025-01-27",
+   "seen_to": "2025-01-27"
+  },
+  {
+   "issuer_cik": "0001805521",
+   "issuer": "FARADAY FUTURE INTELLIGENT ELECTRIC INC.",
+   "symbol": "FFIE",
+   "ratio": "1:40",
+   "insiders": 3,
+   "seen_from": "2024-10-18",
+   "seen_to": "2024-10-18"
+  },
+  {
+   "issuer_cik": "0001816613",
+   "issuer": "Markforged Holding Corp",
+   "symbol": "MKFG",
+   "ratio": "1:10",
+   "insiders": 3,
+   "seen_from": "2024-10-03",
+   "seen_to": "2024-10-03"
+  },
+  {
+   "issuer_cik": "0001819438",
+   "issuer": "ESS Tech, Inc.",
+   "symbol": "GWH",
+   "ratio": "1:15",
+   "insiders": 3,
+   "seen_from": "2024-09-03",
+   "seen_to": "2024-11-18"
+  },
+  {
+   "issuer_cik": "0001828937",
+   "issuer": "Finance of America Companies Inc.",
+   "symbol": "FOA",
+   "ratio": "1:10",
+   "insiders": 3,
+   "seen_from": "2024-12-16",
+   "seen_to": "2025-03-21"
+  },
+  {
+   "issuer_cik": "0001906133",
+   "issuer": "iCoreConnect Inc.",
+   "symbol": "ICCT",
+   "ratio": "1:20",
+   "insiders": 3,
+   "seen_from": "2025-01-03",
+   "seen_to": "2025-01-03"
+  },
+  {
+   "issuer_cik": "0000011544",
+   "issuer": "BERKLEY W R CORP",
+   "symbol": "WRB",
+   "ratio": "3:2",
+   "insiders": 2,
+   "seen_from": "2024-08-19",
+   "seen_to": "2024-08-19"
+  },
+  {
+   "issuer_cik": "0000041719",
+   "issuer": "Magnera Corp",
+   "symbol": "MAGN",
+   "ratio": "1:13",
+   "insiders": 2,
+   "seen_from": "2024-11-06",
+   "seen_to": "2024-11-18"
+  },
+  {
+   "issuer_cik": "0000074046",
+   "issuer": "Oil-Dri Corp of America",
+   "symbol": "ODC",
+   "ratio": "2:1",
+   "insiders": 2,
+   "seen_from": "2025-01-23",
+   "seen_to": "2025-01-23"
+  },
+  {
+   "issuer_cik": "0000707388",
+   "issuer": "STAR EQUITY HOLDINGS, INC.",
+   "symbol": "STRR",
+   "ratio": "1:5",
+   "insiders": 2,
+   "seen_from": "2024-07-31",
+   "seen_to": "2024-07-31"
+  },
+  {
+   "issuer_cik": "0000728387",
+   "issuer": "Perspective Therapeutics, Inc.",
+   "symbol": "CATX",
+   "ratio": "1:10",
+   "insiders": 2,
+   "seen_from": "2024-06-18",
+   "seen_to": "2024-06-18"
+  },
+  {
+   "issuer_cik": "0000736012",
+   "issuer": "INTRUSION INC",
+   "symbol": "INTZ",
+   "ratio": "1:20",
+   "insiders": 2,
+   "seen_from": "2024-04-04",
+   "seen_to": "2024-04-04"
+  },
+  {
+   "issuer_cik": "0000752714",
+   "issuer": "MCGRATH RENTCORP",
+   "symbol": "MGRC",
+   "ratio": "1:26",
+   "insiders": 2,
+   "seen_from": "2025-02-25",
+   "seen_to": "2025-02-25"
+  },
+  {
+   "issuer_cik": "0000820313",
+   "issuer": "AMPHENOL CORP /DE/",
+   "symbol": "APH",
+   "ratio": "2:1",
+   "insiders": 2,
+   "seen_from": "2024-07-30",
+   "seen_to": "2024-07-30"
+  },
+  {
+   "issuer_cik": "0000886128",
+   "issuer": "FUELCELL ENERGY INC",
+   "symbol": "FCEL",
+   "ratio": "1:30",
+   "insiders": 2,
+   "seen_from": "2024-12-09",
+   "seen_to": "2025-01-16"
+  },
+  {
+   "issuer_cik": "0001006837",
+   "issuer": "INNOVATE Corp.",
+   "symbol": "VATE",
+   "ratio": "1:10",
+   "insiders": 2,
+   "seen_from": "2024-09-16",
+   "seen_to": "2025-03-13"
+  },
+  {
+   "issuer_cik": "0001289850",
+   "issuer": "NeuroMetrix, Inc.",
+   "symbol": "NURO",
+   "ratio": "1:8",
+   "insiders": 2,
+   "seen_from": "2024-03-06",
+   "seen_to": "2024-03-06"
+  },
+  {
+   "issuer_cik": "0001346830",
+   "issuer": "Cara Therapeutics, Inc.",
+   "symbol": "CARA",
+   "ratio": "1:12",
+   "insiders": 2,
+   "seen_from": "2025-02-06",
+   "seen_to": "2025-03-04"
+  },
+  {
+   "issuer_cik": "0001357459",
+   "issuer": "PALISADE BIO, INC.",
+   "symbol": "PALI",
+   "ratio": "1:15",
+   "insiders": 2,
+   "seen_from": "2024-05-08",
+   "seen_to": "2024-05-08"
+  },
+  {
+   "issuer_cik": "0001391127",
+   "issuer": "Edgio, Inc.",
+   "symbol": "EGIO",
+   "ratio": "1:40",
+   "insiders": 2,
+   "seen_from": "2024-03-14",
+   "seen_to": "2024-04-24"
+  },
+  {
+   "issuer_cik": "0001419041",
+   "issuer": "Forte Biosciences, Inc.",
+   "symbol": "FBRX",
+   "ratio": "1:25",
+   "insiders": 2,
+   "seen_from": "2024-10-02",
+   "seen_to": "2024-10-02"
+  },
+  {
+   "issuer_cik": "0001425287",
+   "issuer": "Workhorse Group Inc.",
+   "symbol": "WKHS",
+   "ratio": "1:20",
+   "insiders": 2,
+   "seen_from": "2024-07-01",
+   "seen_to": "2024-07-08"
+  },
+  {
+   "issuer_cik": "0001479681",
+   "issuer": "Nutex Health, Inc.",
+   "symbol": "NUTX",
+   "ratio": "1:10",
+   "insiders": 2,
+   "seen_from": "2024-07-15",
+   "seen_to": "2024-08-21"
+  },
+  {
+   "issuer_cik": "0001499961",
+   "issuer": "MULLEN AUTOMOTIVE INC.",
+   "symbol": "MULN",
+   "ratio": "1:100",
+   "insiders": 2,
+   "seen_from": "2025-01-07",
+   "seen_to": "2025-01-07"
+  },
+  {
+   "issuer_cik": "0001499961",
+   "issuer": "MULLEN AUTOMOTIVE INC.",
+   "symbol": "MULN",
+   "ratio": "1:60",
+   "insiders": 2,
+   "seen_from": "2025-02-28",
+   "seen_to": "2025-03-06"
+  },
+  {
+   "issuer_cik": "0001534708",
+   "issuer": "Eastside Distilling, Inc.",
+   "symbol": "EAST",
+   "ratio": "1:10",
+   "insiders": 2,
+   "seen_from": "2025-03-20",
+   "seen_to": "2025-03-20"
+  },
+  {
+   "issuer_cik": "0001580864",
+   "issuer": "Vroom, Inc.",
+   "symbol": "VRMMQ",
+   "ratio": "1:80",
+   "insiders": 2,
+   "seen_from": "2024-03-12",
+   "seen_to": "2024-03-12"
+  },
+  {
+   "issuer_cik": "0001580864",
+   "issuer": "Vroom, Inc.",
+   "symbol": "VRMMQ",
+   "ratio": "1:5",
+   "insiders": 2,
+   "seen_from": "2025-03-14",
+   "seen_to": "2025-03-14"
+  },
+  {
+   "issuer_cik": "0001591890",
+   "issuer": "Fundamental Global Inc.",
+   "symbol": "FGF",
+   "ratio": "1:24",
+   "insiders": 2,
+   "seen_from": "2024-12-02",
+   "seen_to": "2024-12-02"
+  },
+  {
+   "issuer_cik": "0001621832",
+   "issuer": "Aqua Metals, Inc.",
+   "symbol": "AQMS",
+   "ratio": "1:20",
+   "insiders": 2,
+   "seen_from": "2024-12-23",
+   "seen_to": "2024-12-23"
+  },
+  {
+   "issuer_cik": "0001645469",
+   "issuer": "Monopar Therapeutics",
+   "symbol": "MNPR",
+   "ratio": "1:5",
+   "insiders": 2,
+   "seen_from": "2024-10-02",
+   "seen_to": "2024-10-02"
+  },
+  {
+   "issuer_cik": "0001653909",
+   "issuer": "Allbirds, Inc.",
+   "symbol": "BIRD",
+   "ratio": "1:20",
+   "insiders": 2,
+   "seen_from": "2024-09-26",
+   "seen_to": "2024-12-03"
+  },
+  {
+   "issuer_cik": "0001722684",
+   "issuer": "WYNDHAM HOTELS & RESORTS, INC.",
+   "symbol": "WH",
+   "ratio": "1:2",
+   "insiders": 2,
+   "seen_from": "2024-03-05",
+   "seen_to": "2025-03-12"
+  },
+  {
+   "issuer_cik": "0001750153",
+   "issuer": "Canoo Inc.",
+   "symbol": "GOEV",
+   "ratio": "1:23",
+   "insiders": 2,
+   "seen_from": "2024-07-05",
+   "seen_to": "2024-07-05"
+  },
+  {
+   "issuer_cik": "0001758057",
+   "issuer": "Luminar Technologies, Inc./DE",
+   "symbol": "LAZR",
+   "ratio": "1:15",
+   "insiders": 2,
+   "seen_from": "2024-12-09",
+   "seen_to": "2024-12-09"
+  },
+  {
+   "issuer_cik": "0001781162",
+   "issuer": "Momentus Inc.",
+   "symbol": "MNTS",
+   "ratio": "1:14",
+   "insiders": 2,
+   "seen_from": "2025-03-26",
+   "seen_to": "2025-03-26"
+  },
+  {
+   "issuer_cik": "0001800637",
+   "issuer": "Agrify Corp",
+   "symbol": "AGFY",
+   "ratio": "1:15",
+   "insiders": 2,
+   "seen_from": "2024-11-07",
+   "seen_to": "2024-11-07"
+  },
+  {
+   "issuer_cik": "0001809519",
+   "issuer": "GoodRx Holdings, Inc.",
+   "symbol": "GDRX",
+   "ratio": "1:2",
+   "insiders": 2,
+   "seen_from": "2024-06-11",
+   "seen_to": "2024-06-11"
+  },
+  {
+   "issuer_cik": "0001820302",
+   "issuer": "Bakkt Holdings, Inc.",
+   "symbol": "BKKT",
+   "ratio": "1:25",
+   "insiders": 2,
+   "seen_from": "2024-06-03",
+   "seen_to": "2025-02-18"
+  },
+  {
+   "issuer_cik": "0001830214",
+   "issuer": "Ginkgo Bioworks Holdings, Inc.",
+   "symbol": "DNA",
+   "ratio": "1:40",
+   "insiders": 2,
+   "seen_from": "2024-09-16",
+   "seen_to": "2024-09-16"
+  },
+  {
+   "issuer_cik": "0001854270",
+   "issuer": "Senti Biosciences, Inc.",
+   "symbol": "SNTI",
+   "ratio": "1:10",
+   "insiders": 2,
+   "seen_from": "2025-02-06",
+   "seen_to": "2025-02-06"
+  },
+  {
+   "issuer_cik": "0001898766",
+   "issuer": "Trio Petroleum Corp.",
+   "symbol": "TPET",
+   "ratio": "1:20",
+   "insiders": 2,
+   "seen_from": "2024-12-04",
+   "seen_to": "2024-12-05"
+  },
+  {
+   "issuer_cik": "0001902794",
+   "issuer": "MGO Global Inc.",
+   "symbol": "MGOL",
+   "ratio": "3:1",
+   "insiders": 2,
+   "seen_from": "2024-06-05",
+   "seen_to": "2024-06-05"
+  }
+ ],
+ "trend": [
+  {
+   "through": "2024-01-08",
+   "naive": 12.85,
+   "amendments": 10.55,
+   "splits": 10.55
+  },
+  {
+   "through": "2024-01-16",
+   "naive": 12.09,
+   "amendments": 9.32,
+   "splits": 9.32
+  },
+  {
+   "through": "2024-01-23",
+   "naive": 13.43,
+   "amendments": 10.17,
+   "splits": 10.17
+  },
+  {
+   "through": "2024-01-30",
+   "naive": 13.24,
+   "amendments": 9.56,
+   "splits": 9.56
+  },
+  {
+   "through": "2024-02-06",
+   "naive": 12.42,
+   "amendments": 9.37,
+   "splits": 9.37
+  },
+  {
+   "through": "2024-02-13",
+   "naive": 11.96,
+   "amendments": 9.53,
+   "splits": 9.53
+  },
+  {
+   "through": "2024-02-21",
+   "naive": 12.96,
+   "amendments": 10.02,
+   "splits": 10.02
+  },
+  {
+   "through": "2024-02-28",
+   "naive": 12.59,
+   "amendments": 10.16,
+   "splits": 10.11
+  },
+  {
+   "through": "2024-03-06",
+   "naive": 13.09,
+   "amendments": 10.88,
+   "splits": 10.79
+  },
+  {
+   "through": "2024-03-13",
+   "naive": 13.33,
+   "amendments": 11.12,
+   "splits": 11.03
+  },
+  {
+   "through": "2024-03-20",
+   "naive": 14.41,
+   "amendments": 12.16,
+   "splits": 12.06
+  },
+  {
+   "through": "2024-03-27",
+   "naive": 14.92,
+   "amendments": 12.58,
+   "splits": 12.48
+  },
+  {
+   "through": "2024-04-03",
+   "naive": 16.05,
+   "amendments": 13.95,
+   "splits": 13.81
+  },
+  {
+   "through": "2024-04-10",
+   "naive": 16.41,
+   "amendments": 14.28,
+   "splits": 14.11
+  },
+  {
+   "through": "2024-04-17",
+   "naive": 16.6,
+   "amendments": 14.47,
+   "splits": 14.28
+  },
+  {
+   "through": "2024-04-24",
+   "naive": 16.92,
+   "amendments": 14.75,
+   "splits": 14.55
+  },
+  {
+   "through": "2024-05-01",
+   "naive": 17.16,
+   "amendments": 14.94,
+   "splits": 14.75
+  },
+  {
+   "through": "2024-05-08",
+   "naive": 17.7,
+   "amendments": 15.47,
+   "splits": 15.19
+  },
+  {
+   "through": "2024-05-15",
+   "naive": 17.91,
+   "amendments": 15.65,
+   "splits": 15.37
+  },
+  {
+   "through": "2024-05-22",
+   "naive": 18.94,
+   "amendments": 16.65,
+   "splits": 16.37
+  },
+  {
+   "through": "2024-05-30",
+   "naive": 19.03,
+   "amendments": 16.8,
+   "splits": 16.5
+  },
+  {
+   "through": "2024-06-06",
+   "naive": 19.31,
+   "amendments": 17.1,
+   "splits": 16.8
+  },
+  {
+   "through": "2024-06-13",
+   "naive": 19.44,
+   "amendments": 17.27,
+   "splits": 16.97
+  },
+  {
+   "through": "2024-06-21",
+   "naive": 19.79,
+   "amendments": 17.64,
+   "splits": 17.28
+  },
+  {
+   "through": "2024-06-28",
+   "naive": 20.06,
+   "amendments": 17.84,
+   "splits": 17.45
+  },
+  {
+   "through": "2024-07-08",
+   "naive": 20.73,
+   "amendments": 18.57,
+   "splits": 18.12
+  },
+  {
+   "through": "2024-07-15",
+   "naive": 20.98,
+   "amendments": 18.79,
+   "splits": 18.33
+  },
+  {
+   "through": "2024-07-22",
+   "naive": 21.2,
+   "amendments": 19.0,
+   "splits": 18.51
+  },
+  {
+   "through": "2024-07-29",
+   "naive": 21.26,
+   "amendments": 19.05,
+   "splits": 18.55
+  },
+  {
+   "through": "2024-08-05",
+   "naive": 21.59,
+   "amendments": 19.39,
+   "splits": 18.87
+  },
+  {
+   "through": "2024-08-12",
+   "naive": 21.86,
+   "amendments": 19.68,
+   "splits": 19.14
+  },
+  {
+   "through": "2024-08-19",
+   "naive": 22.3,
+   "amendments": 20.16,
+   "splits": 19.59
+  },
+  {
+   "through": "2024-08-26",
+   "naive": 22.67,
+   "amendments": 20.53,
+   "splits": 19.91
+  },
+  {
+   "through": "2024-09-03",
+   "naive": 22.87,
+   "amendments": 20.71,
+   "splits": 20.09
+  },
+  {
+   "through": "2024-09-10",
+   "naive": 23.18,
+   "amendments": 21.02,
+   "splits": 20.37
+  },
+  {
+   "through": "2024-09-17",
+   "naive": 23.46,
+   "amendments": 21.3,
+   "splits": 20.61
+  },
+  {
+   "through": "2024-09-24",
+   "naive": 23.61,
+   "amendments": 21.46,
+   "splits": 20.76
+  },
+  {
+   "through": "2024-10-01",
+   "naive": 23.71,
+   "amendments": 21.57,
+   "splits": 20.87
+  },
+  {
+   "through": "2024-10-08",
+   "naive": 23.99,
+   "amendments": 21.82,
+   "splits": 21.07
+  },
+  {
+   "through": "2024-10-16",
+   "naive": 24.12,
+   "amendments": 21.96,
+   "splits": 21.19
+  },
+  {
+   "through": "2024-10-23",
+   "naive": 24.21,
+   "amendments": 22.05,
+   "splits": 21.28
+  },
+  {
+   "through": "2024-10-30",
+   "naive": 24.34,
+   "amendments": 22.18,
+   "splits": 21.41
+  },
+  {
+   "through": "2024-11-06",
+   "naive": 24.53,
+   "amendments": 22.35,
+   "splits": 21.58
+  },
+  {
+   "through": "2024-11-14",
+   "naive": 24.85,
+   "amendments": 22.7,
+   "splits": 21.88
+  },
+  {
+   "through": "2024-11-21",
+   "naive": 25.35,
+   "amendments": 23.2,
+   "splits": 22.29
+  },
+  {
+   "through": "2024-11-29",
+   "naive": 25.51,
+   "amendments": 23.39,
+   "splits": 22.48
+  },
+  {
+   "through": "2024-12-06",
+   "naive": 25.81,
+   "amendments": 23.69,
+   "splits": 22.74
+  },
+  {
+   "through": "2024-12-13",
+   "naive": 25.99,
+   "amendments": 23.86,
+   "splits": 22.92
+  },
+  {
+   "through": "2024-12-20",
+   "naive": 26.37,
+   "amendments": 24.24,
+   "splits": 23.3
+  },
+  {
+   "through": "2024-12-31",
+   "naive": 26.54,
+   "amendments": 24.39,
+   "splits": 23.43
+  },
+  {
+   "through": "2025-01-08",
+   "naive": 27.31,
+   "amendments": 25.19,
+   "splits": 24.11
+  },
+  {
+   "through": "2025-01-16",
+   "naive": 27.53,
+   "amendments": 25.43,
+   "splits": 24.35
+  },
+  {
+   "through": "2025-01-24",
+   "naive": 27.91,
+   "amendments": 25.82,
+   "splits": 24.69
+  },
+  {
+   "through": "2025-01-31",
+   "naive": 28.36,
+   "amendments": 26.25,
+   "splits": 25.06
+  },
+  {
+   "through": "2025-02-07",
+   "naive": 28.93,
+   "amendments": 26.84,
+   "splits": 25.64
+  },
+  {
+   "through": "2025-02-14",
+   "naive": 29.52,
+   "amendments": 27.39,
+   "splits": 26.16
+  },
+  {
+   "through": "2025-02-24",
+   "naive": 30.39,
+   "amendments": 28.28,
+   "splits": 27.01
+  },
+  {
+   "through": "2025-03-03",
+   "naive": 30.73,
+   "amendments": 28.61,
+   "splits": 27.29
+  },
+  {
+   "through": "2025-03-10",
+   "naive": 31.16,
+   "amendments": 29.04,
+   "splits": 27.72
+  },
+  {
+   "through": "2025-03-17",
+   "naive": 31.45,
+   "amendments": 29.31,
+   "splits": 27.96
+  },
+  {
+   "through": "2025-03-24",
+   "naive": 31.71,
+   "amendments": 29.54,
+   "splits": 28.18
+  },
+  {
+   "through": "2025-03-31",
+   "naive": 31.76,
+   "amendments": 29.59,
+   "splits": 28.23
+  },
+  {
+   "through": null,
+   "naive": 30.41,
+   "amendments": 28.15,
+   "splits": 26.75
+  }
+ ]
+}
