@@ -84,5 +84,6 @@ def run(
                 (date.fromisoformat(day), json.dumps(failures)),
             )
         conn.commit()
+    spark.catalog.clearCache()  # the reconciliation caches its views; release them every run
     out.seconds = round(time.time() - t0, 1)
     return out

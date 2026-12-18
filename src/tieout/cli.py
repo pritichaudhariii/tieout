@@ -4,7 +4,7 @@ tieout fetch --first 2024q1 --last 2025q1     download SEC quarterly data sets
 tieout land [--fault 2024-08-14:duplicated]   split them into one drop per filing day
 tieout nightly [--through 2024-08-14]         one job run: ingest pending drops, reload positions
 tieout replay --every 7                       run the job repeatedly over every landed drop
-tieout replay-quarantine 2024-08-14           read a quarantined drop again after fixing it
+tieout replay-quarantine 2024-08-14 ...       read quarantined drops again after fixing them
 tieout athena sql/athena/<query>.sql          run an Athena query against the local catalog
 """
 
@@ -68,9 +68,13 @@ def cmd_replay(a: argparse.Namespace) -> None:
     log = Path(a.log)
     log.parent.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
-    with log.open("w") as fh:
+    # Appends, and runs that find nothing new (already bookmarked) are not logged, so a replay
+    # that was stopped can be started again and carries on where the bookmark is.
+    with log.open("a") as fh:
         for i, through in enumerate(cuts, 1):
             run = _nightly(spark, through)
+            if not run["ingest"]["drops_loaded"] and not run["ingest"]["drops_quarantined"]:
+                continue
             fh.write(json.dumps(run, default=str) + "\n")
             fh.flush()
             ing = run["ingest"]
@@ -85,9 +89,14 @@ def cmd_replay(a: argparse.Namespace) -> None:
 
 def cmd_replay_quarantine(a: argparse.Namespace) -> None:
     p = paths()
-    BookmarkStore(p.bookmarks).release(ingest_filings.JOB, a.day)
+    store = BookmarkStore(p.bookmarks)
+    for day in a.days:
+        store.release(ingest_filings.JOB, day)
     spark = spark_session(p.warehouse)
-    print(json.dumps(_nightly(spark, None), indent=1, default=str))
+    run = _nightly(spark, None) | {"replayed_from_quarantine": a.days}
+    with Path(a.log).open("a") as fh:
+        fh.write(json.dumps(run, default=str) + "\n")
+    print(json.dumps(run, indent=1, default=str))
 
 
 def cmd_athena(a: argparse.Namespace) -> None:
@@ -127,7 +136,8 @@ def main(argv: list[str] | None = None) -> None:
     r.add_argument("--log", default="results/replay.jsonl")
     r.set_defaults(fn=cmd_replay)
     q = sub.add_parser("replay-quarantine")
-    q.add_argument("day")
+    q.add_argument("days", nargs="+")
+    q.add_argument("--log", default="results/replay.jsonl")
     q.set_defaults(fn=cmd_replay_quarantine)
     at = sub.add_parser("athena")
     at.add_argument("file")
