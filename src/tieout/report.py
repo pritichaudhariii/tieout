@@ -61,6 +61,17 @@ def build(spark: SparkSession, dsn: str, log: Path, faults: Path) -> dict[str, A
         )
         amendments = _q(conn, "SELECT count(*) FROM amendments")[0][0]
         positions = _q(conn, "SELECT count(*), sum(open_breaks) FROM positions")[0]
+        profile = _q(
+            conn,
+            """SELECT count(*),
+                 sum((abs(gap) <= 0.01 * greatest(abs(reported), 1))::int),
+                 sum((filing_date - prev_filing_date > 90)::int),
+                 sum((abs(reported - prev_reported) <= greatest(1, 0.0005 * abs(reported))
+                      AND net <> 0)::int),
+                 sum((abs(reported - (prev_reported - net)) <= greatest(1, 0.0005 * abs(reported))
+                      AND net <> 0)::int)
+               FROM position_breaks WHERE status = 'open'""",
+        )[0]
     ingest_s = [r["ingest"]["seconds"] for r in runs]
     load_s = [r["load"]["seconds"] for r in runs if "load" in r]
     summary = {
@@ -81,6 +92,14 @@ def build(spark: SparkSession, dsn: str, log: Path, faults: Path) -> dict[str, A
             "ingest_seconds_median": statistics.median(ingest_s),
             "load_seconds_median": statistics.median(load_s),
             "quarantined": quarantined,
+            "replayed_from_quarantine": [
+                d for r in runs for d in r.get("replayed_from_quarantine", [])
+            ],
+            "before_quarantine_replay": next(
+                {s["mode"]: s["pct"] for s in r["load"]["stats"]}
+                for r in reversed(runs)
+                if "load" in r and "replayed_from_quarantine" not in r
+            ),
             "injected_faults": json.loads(faults.read_text()) if faults.exists() else {},
         },
         "reconciliation": {
@@ -93,6 +112,13 @@ def build(spark: SparkSession, dsn: str, log: Path, faults: Path) -> dict[str, A
             "breaks_by_status": status,
             "open_breaks_by_direction": gap_sign,
             "positions_loaded": positions[0],
+            "open_break_profile": {
+                "open_breaks": profile[0],
+                "within_1pct_of_holding": profile[1],
+                "more_than_90_days_since_previous_filing": profile[2],
+                "holding_not_updated": profile[3],
+                "sign_flipped": profile[4],
+            },
         },
         "split_events": [
             {
@@ -129,7 +155,7 @@ def svg(summary: dict[str, Any]) -> str:
         ("splits", "…and inferred stock splits applied"),
     ]
     w, bar_h, gap, left, top = 760, 34, 18, 300, 46
-    scale = (w - left - 90) / max(m["pct"] for m in modes.values())
+    scale = (w - left - 210) / max(m["pct"] for m in modes.values())
     h = top + len(labels) * (bar_h + gap) + 30
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
