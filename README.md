@@ -116,6 +116,27 @@ and replayed with `tieout replay-quarantine`, the share of broken positions fell
 | `amendments` | 37,635 | 10,596 | 28.15% |
 | `splits` | 37,635 | 10,068 | **26.75%** |
 
+The same breaks counted per filing-to-filing comparison instead of per position (one bad filing
+no longer marks a whole position), at three thresholds:
+
+| Comparisons that break | `naive` | `amendments` | `splits` |
+|---|---:|---:|---:|
+| Exact rule (max(1 share, 0.05%)), 141,817-144,105 comparisons | 13.42% | 12.63% | 12.16% |
+| 1% tolerance | 9.07% | 8.31% | 7.85% |
+| 1% tolerance, filings at most 90 days apart (103,274-105,511) | 7.12% | 6.03% | **5.80%** |
+
+And only the positions a superseded amendment or an inferred split touched:
+
+| Positions touched by | Broken, `naive` | Broken, both fixes |
+|---|---:|---:|
+| a split | 100% (658 of 658) | **19.8%** (130 of 658) |
+| an amendment | 95.0% (1,934 of 2,035) | 56.8% (968 of 1,704) |
+| either | 96.2% (2,567 of 2,668) | 46.7% (1,091 of 2,337) |
+
+Fewer positions are counted after the fixes because a superseded Form 4 drops out, and some
+positions are left with a single filing. More than half of the amendment-touched positions still
+break elsewhere in their history.
+
 * **Amendments.** 2,253 Form 4s were superseded by a 4/A; 948 positions stop breaking.
 * **Splits.** 129 split events were inferred and explain 661 breaks; 528 more positions tie out.
   The largest events match announced splits: NVIDIA 10:1, Broadcom 10:1, Chipotle 50:1,

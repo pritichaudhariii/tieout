@@ -127,3 +127,29 @@ def test_joint_filings_are_left_out(spark: SparkSession, lake: Paths) -> None:
         ],
     )
     assert stats(spark)["naive"] == (0, 0)
+
+
+def test_per_filing_and_touched_subsets(spark: SparkSession, lake: Paths) -> None:
+    from tieout.recon import per_filing, touched_subsets
+
+    filings = []
+    for i, owner in enumerate(["1", "2"]):  # 2:1 split seen by two insiders
+        filings += [
+            Filing(acc(70 + i), date(2024, 1, 5), ISS, [owner], [Tx("P", 100, 1000)]),
+            Filing(acc(80 + i), date(2024, 3, 5), ISS, [owner], [Tx("S", 200, 1800)]),
+        ]
+    filings += [  # one insider at another issuer: 5-share gap (0.5%), then a 300-share gap
+        Filing(acc(90), date(2024, 1, 5), OTHER, ["3"], [Tx("P", 100, 1000)]),
+        Filing(acc(91), date(2024, 2, 5), OTHER, ["3"], [Tx("P", 100, 1105)]),
+        Filing(acc(92), date(2024, 9, 5), OTHER, ["3"], [Tx("P", 100, 1505)]),
+    ]
+    load(spark, lake, filings)
+    reconcile(spark)
+    m = {(r["mode"], r["measure"]): (r["comparisons"], r["broken"]) for r in per_filing(spark)}
+    assert m[("naive", "exact")] == (4, 4)
+    assert m[("splits", "exact")] == (4, 2)  # split breaks explained
+    assert m[("splits", "tolerance_1pct")] == (4, 1)  # the 0.5% gap passes at 1%
+    assert m[("splits", "tolerance_1pct_gap_le_90d")] == (3, 0)  # 213-day gap left out
+    sub = {r["subset"]: r for r in touched_subsets(spark)}
+    assert (sub["split"]["before_broken"], sub["split"]["after_broken"]) == (2, 0)
+    assert sub["amendment"]["before_positions"] == 0

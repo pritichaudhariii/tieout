@@ -14,6 +14,8 @@ from typing import Any
 import psycopg
 from pyspark.sql import SparkSession
 
+from tieout.recon import per_filing, reconcile, touched_subsets
+
 
 def _q(conn: psycopg.Connection[Any], sql: str) -> list[tuple[Any, ...]]:
     return list(conn.execute(sql).fetchall())
@@ -74,6 +76,9 @@ def build(spark: SparkSession, dsn: str, log: Path, faults: Path) -> dict[str, A
         )[0]
     ingest_s = [r["ingest"]["seconds"] for r in runs]
     load_s = [r["load"]["seconds"] for r in runs if "load" in r]
+    reconcile(spark)  # temp views for the two extra measures (same rules as the last load)
+    filing_measures = per_filing(spark)
+    subsets = touched_subsets(spark)
     summary = {
         "data": {
             "source": "SEC Insider Transactions Data Sets (Forms 3/4/5)",
@@ -120,6 +125,8 @@ def build(spark: SparkSession, dsn: str, log: Path, faults: Path) -> dict[str, A
                 "sign_flipped": profile[4],
             },
         },
+        "per_filing": filing_measures,
+        "touched_subsets": subsets,
         "split_events": [
             {
                 "issuer_cik": s[0],

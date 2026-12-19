@@ -217,3 +217,75 @@ def reconcile(spark: SparkSession) -> Reconciliation:
         " FROM superseded"
     )
     return Reconciliation(stats, positions, breaks, splits, amendments)
+
+
+_CHAINS = (
+    ("naive", "chain_naive", "brk"),
+    ("amendments", "chain_amendments", "brk"),
+    ("splits", "chain_final", "open_break"),
+)
+
+
+def per_filing(spark: SparkSession) -> list[dict[str, object]]:
+    """Breaks per filing-to-filing comparison, not per position, under three thresholds:
+    the exact rule (max(1 share, 0.05%)), a 1% tolerance, and a 1% tolerance on comparisons whose
+    two filings are at most 90 days apart. Run after ``reconcile``."""
+    out: list[dict[str, object]] = []
+    for mode, view, flag in _CHAINS:
+        not_split = "split_factor IS NULL" if view == "chain_final" else "true"
+        loose = f"abs(gap) > greatest(1.0, 0.01 * abs(closing)) AND {not_split}"
+        for measure, cond, where in (
+            ("exact", flag, "rn > 1"),
+            ("tolerance_1pct", loose, "rn > 1"),
+            ("tolerance_1pct_gap_le_90d", loose, "rn > 1 AND datediff(fdate, prev_fdate) <= 90"),
+        ):
+            r = spark.sql(
+                f"SELECT count(*) AS n, coalesce(sum(CAST({cond} AS INT)), 0) AS k"
+                f" FROM {view} WHERE {where}"
+            ).first()
+            assert r is not None
+            n, k = int(r["n"]), int(r["k"])
+            out.append(
+                {
+                    "mode": mode,
+                    "measure": measure,
+                    "comparisons": n,
+                    "broken": k,
+                    "pct": round(100.0 * k / n, 2) if n else 0.0,
+                }
+            )
+    return out
+
+
+def touched_subsets(spark: SparkSession) -> list[dict[str, object]]:
+    """Share of broken positions among only the positions a superseded amendment or an
+    inferred split touched, before (naive) and after both fixes. Run after ``reconcile``."""
+    spark.sql(
+        f"SELECT DISTINCT {POS} FROM chain_naive"
+        " WHERE acc IN (SELECT amendment_acc FROM superseded)"
+    ).createOrReplaceTempView("touched_amendment")
+    spark.sql(f"SELECT DISTINCT {POS} FROM split_explained").createOrReplaceTempView(
+        "touched_split"
+    )
+    spark.sql(
+        "SELECT * FROM touched_amendment UNION SELECT * FROM touched_split"
+    ).createOrReplaceTempView("touched_either")
+    out: list[dict[str, object]] = []
+    for subset in ("touched_either", "touched_amendment", "touched_split"):
+        row: dict[str, object] = {"subset": subset.removeprefix("touched_")}
+        for when, view, flag in (
+            ("before", "chain_naive", "brk"),
+            ("after", "chain_final", "open_break"),
+        ):
+            r = spark.sql(
+                f"""SELECT count(*) AS n, coalesce(sum(CAST(b AS INT)), 0) AS k FROM (
+                      SELECT bool_or({flag}) AS b FROM {view} c LEFT SEMI JOIN {subset} t
+                        ON {_same_pos("c", "t")}
+                      GROUP BY {POS} HAVING count(*) >= 2)"""
+            ).first()
+            assert r is not None
+            n, k = int(r["n"]), int(r["k"])
+            row[f"{when}_positions"], row[f"{when}_broken"] = n, k
+            row[f"{when}_pct"] = round(100.0 * k / n, 2) if n else 0.0
+        out.append(row)
+    return out
